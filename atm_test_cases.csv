@@ -1,0 +1,32 @@
+Test ID,Test Type,Scenario Description,Input Conditions,Expected Output,Actual Result
+WB-01,White Box,Success Path,"Valid PIN, Amt=500, Bal=1000, ATMCash=5000","Success, Debit, Dispense, Receipt, SMS",Pass
+WB-02,White Box,Invalid PIN (1st Attempt),"Invalid PIN, Attempts=1","Error: Invalid PIN, Abort",Pass
+WB-03,White Box,Invalid PIN (2nd Attempt),"Invalid PIN, Attempts=2","Error: Invalid PIN, Abort",Pass
+WB-04,White Box,Invalid PIN (3rd Attempt),"Invalid PIN, Attempts=3","Block Card, Abort",Pass
+WB-05,White Box,Blocked Card Access,Insert already blocked card,"Reject Card, Abort",Pass
+WB-06,White Box,Amount = 0,"Valid PIN, Amt=0","Error: Invalid Amount, Abort",Pass
+WB-07,White Box,Negative Amount,"Valid PIN, Amt=-100","Error: Invalid Amount, Abort",Pass
+WB-08,White Box,Valid Amount,"Valid PIN, Amt=100 (Min)","Success, Debit, Dispense",Pass
+WB-09,White Box,Invalid Denomination,"Valid PIN, Amt=150","Error: Invalid Denomination, Abort",Pass
+WB-10,White Box,Valid Denomination,"Valid PIN, Amt=200","Success, Debit, Dispense",Pass
+WB-11,White Box,Insufficient Balance,"Valid PIN, Amt=500, Bal=400","Error: Insufficient Balance, Abort",Pass
+WB-12,White Box,Sufficient Balance,"Valid PIN, Amt=500, Bal=500","Success, Debit, Dispense",Pass
+WB-13,White Box,ATM Has No Cash,"Valid PIN, Amt=500, Bal=1000, ATMCash=0","Error: ATM Out of Cash, Abort",Pass
+WB-14,White Box,ATM Insufficient Cash,"Valid PIN, Amt=500, Bal=1000, ATMCash=400","Error: ATM Insufficient Cash, Abort",Pass
+WB-15,White Box,Server/Edge Failure,Valid PIN & Server Timeout,"Error: Server Failure, Abort",Pass
+BB-01,Black Box,Valid PIN + Valid Withdrawal,"Valid PIN, Amt=500","Success, Dispense 500",Pass
+BB-02,Black Box,Invalid PIN,"Invalid PIN, Attempts=1","Error: Invalid PIN",Pass
+BB-03,Black Box,PIN Blocked after 3 attempts,"Invalid PIN, Attempts=3","Error: Card Blocked",Pass
+BB-04,Black Box,Blocked Card Usage,Insert Blocked Card,Transaction Rejected,Pass
+BB-05,Black Box,Amount = 0,"Valid PIN, Amt=0","Error: Invalid Amount",Pass
+BB-06,Black Box,Negative Amount,"Valid PIN, Amt=-100","Error: Invalid Amount",Pass
+BB-07,Black Box,Amount = 99,"Valid PIN, Amt=99","Error: Invalid Denomination",Pass
+BB-08,Black Box,Amount = 100,"Valid PIN, Amt=100","Success, Dispense 100",Pass
+BB-09,Black Box,Amount = 101,"Valid PIN, Amt=101","Error: Invalid Denomination",Pass
+BB-10,Black Box,Non-multiple of 100,"Valid PIN, Amt=150","Error: Invalid Denomination",Pass
+BB-11,Black Box,Max Balance Withdrawal,"Amt=1000, Bal=1000","Success, Balance=0",Pass
+BB-12,Black Box,Above Max Balance,"Amt=1100, Bal=1000","Error: Insufficient Balance",Pass
+BB-13,Black Box,Insufficient Balance,"Amt=500, Bal=200","Error: Insufficient Balance",Pass
+BB-14,Black Box,ATM Out of Cash,"Amt=100, ATMCash=0","Error: ATM Out of Cash",Pass
+BB-15,Black Box,ATM Insufficient Cash,"Amt=500, ATMCash=400","Error: ATM Insufficient Cash",Pass
+BB-16,Black Box,Full Success Transaction,"Amt=200, Bal=1000, ATMCash=5000","Success, Dispense 200",Pass
