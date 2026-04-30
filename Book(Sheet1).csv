@@ -1,0 +1,32 @@
+﻿Test ID,Test Type,Scenario Description,Input Conditions,Expected Output,Actual Result
+WB-01,White Box,Success Path,"Valid PIN, Amt=500, Bal=1000, ATMCash=5000","Success, Debit, Dispense, Receipt, SMS",Pass
+WB-02,White Box,Invalid PIN (1st Attempt),"Invalid PIN, Attempts=1","Error: Invalid PIN, Abort",Pass
+WB-03,White Box,Invalid PIN (2nd Attempt),"Invalid PIN, Attempts=2","Error: Invalid PIN, Abort",Pass
+WB-04,White Box,Invalid PIN (3rd Attempt),"Invalid PIN, Attempts=3","Block Card, Abort",Pass
+WB-05,White Box,Blocked Card Access,Insert already blocked card,"Reject Card, Abort",Pass
+WB-06,White Box,Amount = 0,"Valid PIN, Amt=0","Error: Invalid Amount, Abort",Pass
+WB-07,White Box,Negative Amount,"Valid PIN, Amt=-100","Error: Invalid Amount, Abort",Pass
+WB-08,White Box,Valid Amount,"Valid PIN, Amt=100 (Min)","Success, Debit, Dispense",Pass
+WB-09,White Box,Invalid Denomination,"Valid PIN, Amt=150","Error: Invalid Denomination, Abort",Pass
+WB-10,White Box,Valid Denomination,"Valid PIN, Amt=200","Success, Debit, Dispense",Pass
+WB-11,White Box,Insufficient Balance,"Valid PIN, Amt=500, Bal=400","Error: Insufficient Balance, Abort",Pass
+WB-12,White Box,Sufficient Balance,"Valid PIN, Amt=500, Bal=500","Success, Debit, Dispense",Pass
+WB-13,White Box,ATM Has No Cash,"Valid PIN, Amt=500, Bal=1000, ATMCash=0","Error: ATM Out of Cash, Abort",Pass
+WB-14,White Box,ATM Insufficient Cash,"Valid PIN, Amt=500, Bal=1000, ATMCash=400","Error: ATM Insufficient Cash, Abort",Pass
+WB-15,White Box,Server/Edge Failure,Valid PIN & Server Timeout,"Error: Server Failure, Abort",Pass
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
+,,,,,
